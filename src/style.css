@@ -1,0 +1,844 @@
+/* ==================================================
+   ARABIAN DASTAR — Design Tokens & CSS Reset
+   Berry Crunch Quality Level
+   ================================================== */
+:root {
+  --color-bg: #000000;
+  --color-primary: #F9F6F0;
+  --color-accent: #D4AF37;
+  --color-muted: #1A120B;
+  --color-muted-text: #8a7a6b;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: var(--color-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 2px;
+}
+
+/* ==================================================
+   PRELOADER
+   ================================================== */
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loader-brand {
+  font-family: var(--font-display);
+  font-size: 38px;
+  color: var(--color-accent);
+  letter-spacing: 12px;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.loader-tagline {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 6px;
+  color: var(--color-muted-text);
+  text-transform: uppercase;
+  margin-top: 12px;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.loader-counter {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: var(--color-accent);
+  margin-top: 40px;
+  opacity: 0;
+}
+
+.loader-bar {
+  width: 160px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.15);
+  position: relative;
+  overflow: hidden;
+  margin-top: 16px;
+  opacity: 0;
+}
+
+.loader-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0%;
+  height: 100%;
+  background: var(--color-accent);
+}
+
+/* ==================================================
+   GLOBAL NAV & PROGRESS BAR
+   ================================================== */
+.global-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 35px 60px;
+  box-sizing: border-box;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.nav-left {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--color-primary);
+  pointer-events: auto;
+}
+
+.nav-right {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--color-primary);
+  pointer-events: auto;
+}
+
+.progress-bar-container {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 2px;
+  height: 100vh;
+  background: var(--color-muted);
+  z-index: 9999;
+}
+
+.progress-bar-fill {
+  width: 100%;
+  height: 0%;
+  background: var(--color-accent);
+  transform-origin: top;
+}
+
+/* ==================================================
+   STEP 2: HERO SCROLL SCRUB
+   ================================================== */
+.hero-scroll-track {
+  position: relative;
+  height: 400vh;
+  width: 100%;
+  background: var(--color-bg);
+}
+
+.hero-pin-container {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* RETINA DISPLAY GLITCH PREVENTION: No will-change or translateZ */
+#source-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-video-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 40%, rgba(0,0,0,0.85) 100%),
+    linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.1) 25%, rgba(0,0,0,0.1) 75%, rgba(0,0,0,0.7) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Cinematic Text Overlays */
+.hero-overlay {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 10;
+  pointer-events: none;
+  transform: translateY(15px);
+  filter: blur(4px);
+  transition: opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1),
+              visibility 0.7s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 0.7s cubic-bezier(0.25, 1, 0.5, 1),
+              filter 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  filter: blur(0px);
+}
+
+#overlay-1 {
+  top: 12%;
+  left: 8%;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: var(--color-primary);
+  text-transform: uppercase;
+}
+
+.center-overlay {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 90%;
+  max-width: 1200px;
+}
+
+/* Override active transform for centered overlays */
+.center-overlay.active {
+  transform: translate(-50%, -50%);
+}
+
+#overlay-2 {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 8vw, 130px);
+  font-weight: 400;
+  color: var(--color-accent);
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+  letter-spacing: 4px;
+}
+
+#overlay-3 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(22px, 2.8vw, 40px);
+  color: var(--color-primary);
+  line-height: 1.6;
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+}
+
+#overlay-4 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6vw, 100px);
+  font-weight: 400;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 8px;
+  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.8);
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+}
+
+.scroll-indicator-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--color-accent));
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+.scroll-indicator-text {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  color: var(--color-accent);
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ==================================================
+   STEP 3: ANATOMY OF SMOKE — STICKY EXPLAINER
+   ================================================== */
+.anatomy-section {
+  position: relative;
+  background: var(--color-bg);
+  width: 100%;
+}
+
+.anatomy-intro {
+  text-align: center;
+  padding: 18vh 20px 10vh;
+}
+
+.anatomy-intro-tag {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.anatomy-intro-heading {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6vw, 84px);
+  font-weight: 400;
+  color: var(--color-primary);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.anatomy-intro-rule {
+  width: 60px;
+  height: 1px;
+  background: var(--color-accent);
+  margin: 30px auto 0;
+}
+
+.anatomy-layout {
+  display: flex;
+  position: relative;
+  width: 100%;
+}
+
+.anatomy-left {
+  width: 50%;
+  height: 100vh;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.anatomy-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 1;
+}
+
+.anatomy-video.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.anatomy-left-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 30% 50%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.85) 100%),
+    linear-gradient(to right, rgba(0,0,0,0) 50%, rgba(0,0,0,1) 100%),
+    linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 20%),
+    linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 20%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.anatomy-right {
+  width: 50%;
+  position: relative;
+}
+
+.anatomy-panel {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 12% 0 10%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.panel-content {
+  max-width: 520px;
+}
+
+.panel-number {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: var(--color-accent);
+  margin-bottom: 24px;
+}
+
+.panel-heading {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 3.5vw, 52px);
+  font-weight: 400;
+  color: var(--color-accent);
+  margin-bottom: 20px;
+  line-height: 1.25;
+  letter-spacing: 1px;
+}
+
+.panel-rule {
+  width: 40px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.4);
+  margin-bottom: 24px;
+  transform-origin: left;
+}
+
+.panel-paragraph {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--color-muted-text);
+}
+
+/* SplitType CSS classes */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+/* ==================================================
+   STEP 4: SENSORY STACKING CARDS
+   ================================================== */
+.cards-section {
+  background: var(--color-bg);
+  padding-top: 18vh;
+  padding-bottom: 30vh;
+  position: relative;
+  width: 100%;
+}
+
+.cards-intro {
+  text-align: center;
+  margin-bottom: 14vh;
+  padding: 0 20px;
+}
+
+.cards-intro-tag {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.cards-intro-heading {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 5vw, 68px);
+  color: var(--color-primary);
+  letter-spacing: 3px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.stack-card {
+  position: -webkit-sticky;
+  position: sticky;
+  height: 75vh;
+  width: 70vw;
+  max-width: 850px;
+  background: #000000;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 50px 60px;
+  box-sizing: border-box;
+  margin-bottom: 22vh;
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.9);
+  transform-origin: center top;
+}
+
+/* Offsets to create stacking visual layers */
+.card-1 {
+  top: 10vh;
+  z-index: 1;
+}
+
+.card-2 {
+  top: 15vh;
+  z-index: 2;
+}
+
+.card-3 {
+  top: 20vh;
+  z-index: 3;
+}
+
+.card-bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transform: scale(1.08);
+  transition: transform 5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.stack-card.is-visible .card-bg-video {
+  transform: scale(1.0);
+}
+
+.card-vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.8) 100%),
+    linear-gradient(to top, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.5) 35%, rgba(0,0,0,0) 60%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.card-content {
+  position: relative;
+  z-index: 5;
+  max-width: 580px;
+  text-align: left;
+}
+
+.card-meta {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: 5px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.5vw, 52px);
+  font-style: italic;
+  color: var(--color-primary);
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+/* ==================================================
+   STEP 5: EDITORIAL CTA
+   ================================================== */
+.cta-section {
+  background: var(--color-muted);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 100px 0;
+}
+
+.cta-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.04) 0%, rgba(26, 18, 11, 0) 70%);
+  pointer-events: none;
+  z-index: 1;
+  animation: ambientPulse 6s ease-in-out infinite;
+}
+
+@keyframes ambientPulse {
+  0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.95); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.cta-container {
+  text-align: center;
+  max-width: 900px;
+  width: 90%;
+  z-index: 2;
+  padding: 0 20px;
+}
+
+.cta-rule-top,
+.cta-rule-bottom {
+  width: 60px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.3);
+  margin: 0 auto;
+}
+
+.cta-rule-top {
+  margin-bottom: 50px;
+}
+
+.cta-rule-bottom {
+  margin-top: 50px;
+}
+
+.cta-heading {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5.5vw, 80px);
+  font-weight: 400;
+  letter-spacing: 6px;
+  color: var(--color-primary);
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.cta-subheading {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 5px;
+  color: var(--color-accent);
+  margin-bottom: 60px;
+  text-transform: uppercase;
+}
+
+.cta-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  padding: 3px;
+  background: #000000;
+  border-radius: 2px;
+  transition: box-shadow 0.5s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.5s ease;
+}
+
+.cta-form:focus-within {
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+  border-color: var(--color-accent);
+}
+
+.cta-input {
+  flex-grow: 1;
+  background: #000000;
+  border: none;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 20px 24px;
+  outline: none;
+  text-transform: uppercase;
+}
+
+.cta-input::placeholder {
+  color: rgba(249, 246, 240, 0.3);
+  text-transform: uppercase;
+}
+
+.cta-button {
+  background: var(--color-accent);
+  border: none;
+  color: #000000;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  padding: 20px 36px;
+  cursor: pointer;
+  transition: background 0.35s ease, color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+  white-space: nowrap;
+  border-radius: 1px;
+}
+
+.cta-button:hover {
+  background: var(--color-primary);
+  color: #000000;
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.cta-footer {
+  margin-top: 100px;
+}
+
+.footer-text {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: rgba(249, 246, 240, 0.2);
+}
+
+/* ==================================================
+   RESPONSIVE
+   ================================================== */
+@media (max-width: 768px) {
+  .global-nav {
+    padding: 20px 25px;
+  }
+  .nav-left, .nav-right {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .anatomy-layout {
+    flex-direction: column;
+  }
+  .anatomy-left {
+    width: 100%;
+    height: 40vh;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .anatomy-right {
+    width: 100%;
+  }
+  .anatomy-panel {
+    height: 70vh;
+    padding: 0 30px;
+  }
+  .panel-heading {
+    font-size: clamp(28px, 6vw, 38px);
+  }
+
+  .stack-card {
+    width: 92vw;
+    height: 55vh;
+    padding: 30px 25px;
+    margin-bottom: 14vh;
+  }
+  .card-1 { top: 6vh; }
+  .card-2 { top: 10vh; }
+  .card-3 { top: 14vh; }
+  .card-title {
+    font-size: clamp(24px, 5vw, 36px);
+  }
+
+  .cta-form {
+    flex-direction: column;
+    background: transparent;
+    border: none;
+    gap: 12px;
+  }
+  .cta-form:focus-within {
+    box-shadow: none;
+  }
+  .cta-input {
+    width: 100%;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 2px;
+    text-align: center;
+  }
+  .cta-button {
+    width: 100%;
+    padding: 18px;
+  }
+  .cta-footer {
+    margin-top: 60px;
+  }
+  .scroll-indicator {
+    bottom: 25px;
+  }
+}
+
+/* ==================================================
+   ACCESSIBILITY: prefers-reduced-motion
+   ================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .scroll-indicator-line {
+    animation: none;
+  }
+}
